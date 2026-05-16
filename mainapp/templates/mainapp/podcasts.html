@@ -1,0 +1,26 @@
+{% extends 'mainapp/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="section-header">
+        <h2>🎙️ ყველა პოდკასტი</h2>
+    </div>
+    
+    <div class="podcasts-grid">
+        {% for podcast in podcasts %}
+        <div class="podcast-card">
+            <div class="episode-number">ეპიზოდი {{ podcast.episode_number }}</div>
+            <h3 class="podcast-title">{{ podcast.title }}</h3>
+            <div class="podcast-date">{{ podcast.release_date|date:"d F, Y" }}</div>
+            <a href="{{ podcast.youtube_url }}" class="podcast-link" target="_blank">
+                🎧 YouTube-ზე მოსმენა →
+            </a>
+        </div>
+        {% empty %}
+            <div class="empty-state">
+                <p>🎬 პოდკასტები ჯერ არ არის. <a href="/admin/">დაამატე პირველი ეპიზოდი</a></p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

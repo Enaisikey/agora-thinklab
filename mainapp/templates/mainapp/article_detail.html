@@ -1,0 +1,29 @@
+{% extends 'mainapp/base.html' %}
+
+{% block content %}
+<div class="container">
+    <article class="article-detail">
+        <h1>{{ article.title }}</h1>
+        <div class="meta">
+            📅 {{ article.created_at|date:"d F, Y" }}
+        </div>
+        
+        {% if article.cover_image %}
+            <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="cover-image">
+        {% endif %}
+        
+        <div class="article-body">
+            {{ article.body|linebreaks }}
+        </div>
+        
+        {% if article.pdf_file %}
+        <div class="pdf-download">
+            <strong>📄 PDF ვერსია</strong>
+            <a href="{{ article.pdf_file.url }}" download>
+                📥 ჩამოტვირთვა
+            </a>
+        </div>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'mainapp/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="section-header">
+        <h2>📖 უახლესი სტატიები</h2>
+        <a href="/articles/" class="section-link">ყველა სტატია →</a>
+    </div>
+    
+    <div class="articles-grid">
+        {% for article in articles %}
+        <div class="article-card">
+            <div class="article-image">
+                {% if article.cover_image %}
+                    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/400x250/f5f5f5/666666?text=აგორა" alt="Placeholder">
+                {% endif %}
+            </div>
+            <div class="article-content">
+                <h3 class="article-title">
+                    <a href="{% url 'article_detail' article.id %}">{{ article.title }}</a>
+                </h3>
+                <div class="article-meta">{{ article.created_at|date:"d F, Y" }}</div>
+                <p class="article-excerpt">{{ article.body|truncatewords:25 }}</p>
+                <a href="{% url 'article_detail' article.id %}" class="read-more">წაიკითხე მეტი →</a>
+            </div>
+        </div>
+        {% empty %}
+            <div class="empty-state">
+                <p>📭 სტატიები ჯერ არ არის. <a href="/admin/">დაამატე პირველი სტატია</a></p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="section-header">
+        <h2>🎙️ უახლესი პოდკასტები</h2>
+        <a href="/podcasts/" class="section-link">ყველა პოდკასტი →</a>
+    </div>
+    
+    <div class="podcasts-grid">
+        {% for podcast in podcasts %}
+        <div class="podcast-card">
+            <div class="episode-number">ეპიზოდი {{ podcast.episode_number }}</div>
+            <h3 class="podcast-title">{{ podcast.title }}</h3>
+            <div class="podcast-date">{{ podcast.release_date|date:"d F, Y" }}</div>
+            <a href="{{ podcast.youtube_url }}" class="podcast-link" target="_blank">
+                🎧 YouTube-ზე მოსმენა →
+            </a>
+        </div>
+        {% empty %}
+            <div class="empty-state">
+                <p>🎬 პოდკასტები ჯერ არ არის. <a href="/admin/">დაამატე პირველი ეპიზოდი</a></p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

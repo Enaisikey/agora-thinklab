@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agora ThinkLab</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Linktree Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- BLACK TOP BAR: Logo left, Navigation right -->
+    <div class="top-black-bar">
+        <div class="bar-container">
+            <div class="bar-logo">
+                <span class="bar-icon">
+                    <img src="{% static 'images/Agora_ThinkLab.png' %}" alt="Logo" style="height: 28px; width: auto;">
+                </span>
+                <span class="bar-name">AGORA THINKLAB</span>
+            </div>
+            <nav class="bar-nav">
+                <a href="/" class="bar-link">მთავარი</a>
+                <a href="/articles/" class="bar-link">სტატიები</a>
+                <a href="/podcasts/" class="bar-link">პოდკასტები</a>
+                <a href="/resources/" class="bar-link">რესურსები</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- BIG TITLE SECTION (Hero) -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-big-title">
+                <span class="hero-dark">Agora</span>
+                <span class="hero-gold">ThinkLab</span>
+            </h1>
+            <div class="hero-divider"></div>
+            <p class="hero-tagline">იფიქრე | იმოქმედე | შექმენი</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <!-- Linktree Section with Font Awesome -->
+            <div class="footer-links-section">
+                <div class="gold-oval-box">
+                    <a href="https://linktr.ee/AgoraThinkLab" target="_blank" rel="noopener noreferrer">
+                        <span class="links-text">ჩვენი ლინკები</span>
+                    </a>
+                </div>
+            </div>
+
+            <p>© 2026 Agora ThinkLab — ყველა უფლება დაცულია</p>
+            <p class="footer-admin-link">
+                <a href="/admin">🔐 ადმინისტრატორი</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
